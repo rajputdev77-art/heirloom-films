@@ -114,7 +114,12 @@
     n.textContent = 'The sample film is being uploaded right now. Write to rajputdev77@gmail.com and Dev will send you a private link.';
     v.parentNode.after(n);
   }, {once: true});
+  const hiBtn = document.querySelector('.switch button[data-src="kamla-hi.mp4"]');
+  fetch('kamla-hi.mp4', {method: 'HEAD'}).then(r => { if (!r.ok) throw 0; }).catch(() => {
+    hiBtn.disabled = true; hiBtn.textContent = 'हिन्दी (coming soon)'; hiBtn.style.opacity = .55; hiBtn.style.cursor = 'default';
+  });
   document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
+    if (b.disabled) return;
     document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-pressed', x === b));
     v.src = b.dataset.src; v.play().catch(() => {});
   }));
