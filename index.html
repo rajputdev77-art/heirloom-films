@@ -109,6 +109,11 @@
 </main>
 <script>
   const v = document.getElementById('v');
+  v.querySelector('source').addEventListener('error', () => {
+    const n = document.createElement('p'); n.className = 'note';
+    n.textContent = 'The sample film is being uploaded right now. Write to rajputdev77@gmail.com and Dev will send you a private link.';
+    v.parentNode.after(n);
+  }, {once: true});
   document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-pressed', x === b));
     v.src = b.dataset.src; v.play().catch(() => {});
