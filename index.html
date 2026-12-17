@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heirloom Films · Soul in Motion Studio</title>
+<meta name="description" content="An illustrated film of your parent's life, in their language and in English for the grandchildren. Made remotely from one conversation and a box of old photos.">
+<meta property="og:title" content="Heirloom Films · Your parent's life, made into a film">
+<meta property="og:description" content="Illustrated life-story films for Indian families, in Hindi, Punjabi or Urdu with English. Watch a sample.">
+<meta property="og:image" content="poster.jpg">
+<style>
+  :root { --ink:#2b2118; --soft:#6b5a48; --paper:#f6efe3; --card:#fffaf2; --accent:#b4532a; --line:#e3d6c2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:960px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; color:var(--soft); font-size:15px; }
+  header b { color:var(--ink); letter-spacing:.04em; }
+  h1 { font-size:clamp(30px,5vw,48px); line-height:1.15; margin:28px 0 10px; font-weight:normal; }
+  h2 { font-size:26px; font-weight:normal; margin:48px 0 14px; }
+  .lead { font-size:19px; color:var(--soft); max-width:720px; margin:0 0 22px; }
+  .film { background:#1b1510; border-radius:10px; overflow:hidden; box-shadow:0 10px 30px rgba(60,40,20,.25); }
+  video { display:block; width:100%; aspect-ratio:16/9; background:#1b1510; }
+  .switch { display:flex; gap:8px; align-items:center; margin:12px 0 4px; flex-wrap:wrap; }
+  .switch button { font:inherit; font-size:15px; padding:6px 14px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:20px; cursor:pointer; }
+  .switch button[aria-pressed="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .note { font-size:14px; color:var(--soft); margin:6px 0 0; }
+  ol.steps { padding-left:22px; } ol.steps li { margin:0 0 10px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .card.main { border:2px solid var(--accent); }
+  .card h3 { margin:0 0 4px; font-weight:normal; font-size:21px; }
+  .price { font-size:30px; margin:6px 0; }
+  .card p { margin:4px 0; color:var(--soft); font-size:15px; }
+  .tag { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+  .band { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 22px; margin-top:18px; }
+  .cta { display:inline-block; margin-top:14px; padding:12px 22px; background:var(--accent); color:#fff; text-decoration:none; border-radius:6px; font-size:17px; }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <header><b>HEIRLOOM FILMS</b><span>by Soul in Motion Studio · Delhi</span></header>
+
+  <h1>Your parent's life, made into a film.</h1>
+  <p class="lead">An illustrated film of their story, told in their own words and their own language, with English for the grandchildren. Made remotely from one long conversation and a box of old photos.</p>
+
+  <div class="film">
+    <video id="v" controls playsinline preload="metadata" poster="poster.jpg">
+      <source src="kamla-en.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="switch" role="group" aria-label="Sample language">
+    <span class="note">Watch the sample in:</span>
+    <button data-src="kamla-en.mp4" aria-pressed="true">English</button>
+    <button data-src="kamla-hi.mp4" aria-pressed="false" lang="hi">हिन्दी</button>
+  </div>
+  <p class="note">Sample: "Kamla, 1941 – today" (1 min 41 s). Kamla and her family are fictional and the sample uses synthetic voices. Your film uses your family's real voices and photos.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>One conversation.</b> A 60–90 minute video call with your mother, father or grandparent, in the language they're most at home in. We guide it gently and record it.</li>
+    <li><b>A box of photos.</b> You send 20–40 old photos, plus a few names, places and dates.</li>
+    <li><b>We make the film.</b> We write it, illustrate the places they lived, bring the photos to life, and build it around their real voice. Subtitles in English, or the other way round.</li>
+    <li><b>You review it twice,</b> and we deliver both language versions, ready to play at a birthday, an anniversary or a family reunion, and to keep.</li>
+  </ol>
+
+  <h2>Prices</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Short</h3>
+      <div class="price">$1,200</div>
+      <p>3–4 minutes · delivered in 10 days</p>
+      <p>One conversation, up to 20 photos.</p>
+    </div>
+    <div class="card main">
+      <span class="tag">Recommended</span>
+      <h3>Heirloom Film</h3>
+      <div class="price">$2,900</div>
+      <p>8–10 minutes · delivered in 3 weeks</p>
+      <p>One long conversation, up to 40 photos, illustrated scenes of the places in their story.</p>
+    </div>
+    <div class="card">
+      <h3>Signature</h3>
+      <div class="price">$5,500</div>
+      <p>15–20 minutes · delivered in 5 weeks</p>
+      <p>Conversations with up to three family members, up to 80 photos.</p>
+    </div>
+  </div>
+  <div class="band">
+    <b>Founding families:</b> the first three families get the Heirloom Film for <b>$1,900</b>, in return for letting us show it as a sample (only with your permission, and you can say which parts).
+  </div>
+  <div class="band">
+    <b>Giving it as a gift?</b> We'll send you a printable gift card right away, and filming starts whenever your family is ready.
+  </div>
+
+  <h2>Languages</h2>
+  <p>English, plus Hindi, Punjabi or Urdu. Ask us about other Indian languages.</p>
+
+  <h2>Payment</h2>
+  <p>Half to start, half on delivery. Invoiced in US dollars (or rupees) by Soul in Motion Pvt Ltd, India. Payment details come with the invoice.</p>
+
+  <h2>Who makes it</h2>
+  <p>Dev Rajput, in Delhi: an actor who works every day in film dubbing and localisation in Hindi, Urdu and English, and who believes the stories our grandparents tell at the dinner table deserve better than a phone recording.</p>
+
+  <a class="cta" href="mailto:rajputdev77@gmail.com?subject=Heirloom%20Film">Write to Dev: rajputdev77@gmail.com</a>
+  <p class="note">Tell us who the film is for and when you'd like it. We reply within a day.</p>
+
+  <footer>Soul in Motion Studio · Soul in Motion Pvt Ltd · Delhi 110027, India</footer>
+</main>
+<script>
+  const v = document.getElementById('v');
+  document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    v.src = b.dataset.src; v.play().catch(() => {});
+  }));
+</script>
+</body>
+</html>
