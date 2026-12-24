@@ -62,7 +62,7 @@ let nm=null; function prepName(){ const c=document.createElement('canvas'); c.wi
   const w=x.measureText(NAME).width, X=(mk.width-w)/2, Y=mk.height*(+cv.dataset.y||.5)+fs*.2; x.translate(mk.width/2,Y); x.rotate(-.035); x.translate(-mk.width/2,-Y); x.fillStyle=x.strokeStyle='#fff'; x.lineJoin=x.lineCap='round'; x.lineWidth=fs*.008; x.shadowColor='#fff'; x.shadowBlur=fs*.012; x.fillText(NAME,X,Y);
   const im=x.getImageData(0,0,c.width,c.height).data, low=[]; for(let i=0;i<c.width;i+=3){ for(let j=c.height-2;j>0;j--) if(im[(j*c.width+i)*4+3]>200){ low.push([i,j]); break; } } nm={c,X,Y,w,fs,low,at:0,dr:0}; }
 function writeName(k){ if(!nm||nm.at>=1) return; const a=nm.at, b=Math.min(1,k); const n=Math.max(1,Math.ceil((b-a)*nm.w/3)); for(let i=0;i<n;i++){ const u=a+(b-a)*(i+1)/n, x=nm.X+u*nm.w, sl=nm.fs*.16; mx.save(); mx.beginPath(); mx.moveTo(x-9,0); mx.lineTo(x+2+sl*.5,0); mx.lineTo(x+2-sl*.5,mk.height); mx.lineTo(x-9-sl,mk.height); mx.clip(); mx.globalCompositeOperation='lighten'; mx.drawImage(nm.c,0,0); mx.restore(); } nm.at=b;
-  const want=Math.floor(b*5); while(nm.dr<want){ nm.dr++; const L=nm.low.filter(q=>q[0]<nm.X+b*nm.w&&q[1]>nm.Y-nm.fs*.09); if(L.length){ const q=L[Math.max(0,L.length-1-(rnd()*L.length*.25|0))]; drip(q[0],q[1]-2,1); } } }
+  const want=Math.floor(b*(+(cv.dataset.drips??5))); while(nm.dr<want){ nm.dr++; const L=nm.low.filter(q=>q[0]<nm.X+b*nm.w&&q[1]>nm.Y-nm.fs*.09); if(L.length){ const q=L[Math.max(0,L.length-1-(rnd()*L.length*.25|0))]; drip(q[0],q[1]-2,1); } } }
 // --- pointer
 let last=null, touched=0, tiltT=[0,0], tilt=[0,0], wiped=0, done=false;
 const pos=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*mk.width,(e.clientY-r.top)/r.height*mk.height]; };
