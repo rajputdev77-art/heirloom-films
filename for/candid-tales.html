@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1220">
+<title>For Candid Tales</title>
+<style>
+@font-face{font-family:Finger;src:url(finger.woff) format("woff")}
+*{box-sizing:border-box}html{background:#0b1220}body{margin:0;color:#f1e7d6;font:18px/1.6 Georgia,"Times New Roman",serif}
+.win{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0b1220 url(soft.jpg) center/cover}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity 1.2s}.ready canvas{opacity:1}.nogl canvas{display:none}.nogl .win{background-image:url(plate.jpg)}
+.hint,.line{position:absolute;left:0;right:0;text-align:center;pointer-events:none;padding:0 22px;text-shadow:0 1px 14px #000a,0 0 3px #0009;transition:opacity .9s}
+.hint{bottom:max(9svh,54px);font-size:18px;opacity:0}.ready .hint{opacity:1;transition-delay:3.4s}.touched .hint{opacity:0;transition-delay:0s}
+.win::after{content:"";position:absolute;inset:0 0 auto;height:46%;pointer-events:none;background:linear-gradient(#070c16b3,#070c1666 45%,#070c1600);opacity:0;transition:opacity 1.4s}.clear .win::after,.nogl .win::after{opacity:1}.line{top:max(7svh,34px);opacity:0;z-index:1}.clear .line,.nogl .line{opacity:1;pointer-events:auto}.line q{display:block;font-size:clamp(23px,4.6vw,38px);line-height:1.3;font-style:italic;color:#ffe3b0;quotes:"\201C" "\201D"}
+.line span{display:block;font-size:16px;margin-top:8px}.line button{font:inherit;font-size:16px;margin-top:14px;padding:10px 20px;border-radius:30px;border:1px solid #f1e7d6aa;background:#0b1220aa;color:#fff3dc;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:64px 22px 56px}h1{font-weight:normal;font-size:clamp(27px,5.6vw,38px);line-height:1.25;margin:0 0 16px}p{margin:0 0 16px}.big{font-size:34px;margin:34px 0 0}
+.cta{display:inline-block;margin:20px 0 0;padding:15px 26px;border-radius:6px;background:#f0b45a;color:#20160a;text-decoration:none}a{color:#f0c98a}.s{font-size:15px;color:#c3b79f}
+:focus-visible{outline:3px solid #f0b45a;outline-offset:3px}footer{margin-top:44px;border-top:1px solid #26334a;padding-top:16px;font-size:14px;color:#a99f8b}
+</style></head><body>
+<section class="win" aria-label="A frosted window on a snowy street. Wipe the glass to see out.">
+<canvas id="glass" data-name="Candid" data-plate="plate.jpg" data-soft="soft.jpg" data-depth="depth.jpg" data-lamp="0.711,0.858"></canvas>
+<p class="hint">Wipe the glass</p>
+<div class="line"><q>I thought sugar was falling from the sky.</q><span>Nani, on her first winter in Toronto, 1979</span><button id="hear">Hear her say it</button></div>
+</section>
+<main>
+<h1>Now picture it on the sangeet screen.</h1>
+<p>The lights go down before the dances. A grandparent&#x27;s voice fills the room, telling the one story the family always asks for.</p>
+<p>You call a wedding film a timeless memoir. This is a small one from two generations earlier, 60 to 90 seconds long, that can sit beside yours.</p>
+<p class="big">₹9,999</p>
+<p>The family sends two to five voice notes and five to ten old photos. The film is ready in 5 days, in the grandparent's own voice, with one illustrated scene and English subtitles. When a family you introduce has paid, I pay you 15%, about ₹1,500.</p>
+<h1 style="margin-top:44px">Do you have a wedding coming up in January or February?</h1>
+<a class="cta" href="mailto:rajputdev77@gmail.com?subject=One%20Story%20from%20Candid%20Tales">Tell Dev about them</a>
+<footer>Nani is a made-up sample and her voice is computer-made. A family's film uses their own grandparent's real voice.<br><br>Dev Rajput, Soul in Motion Studio, Delhi 110027. I made this page to show Candid Tales an idea. We haven't worked together.</footer>
+</main>
+<audio id="v" src="nani.mp3" preload="auto"></audio>
+<script>const v=document.getElementById('v'),say=()=>{v.currentTime=0;return v.play()};document.getElementById('hear').onclick=()=>say();addEventListener('clear',()=>say().catch(()=>{}),{once:true})</script>
+<script src="window.js"></script>
+</body></html>
